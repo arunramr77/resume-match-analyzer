@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy-first browser tool that compares CV text with a job description. No uploads, accounts, tracking, or server.">
+  <title>Resume Match Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Open source · Privacy first · Runs in your browser</p>
+      <h1>Resume Match Analyzer</h1>
+      <p class="lede">Compare your CV with a job description, see the keywords you already cover, and spot honest gaps before you apply.</p>
+      <p class="privacy-note"><strong>Your text stays on this device.</strong> There is no server, upload, account, analytics, or tracking in this tool.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Example and reset controls">
+      <button type="button" id="loadSample" class="button secondary">Load sample</button>
+      <button type="button" id="clearAll" class="button ghost">Clear both boxes</button>
+    </section>
+
+    <section class="grid" aria-label="CV and job description inputs">
+      <div class="card">
+        <div class="card-heading">
+          <label for="cvText">Your CV / resume text</label>
+          <span id="cvCount" class="count">0 words</span>
+        </div>
+        <textarea id="cvText" rows="16" placeholder="Paste your CV text here…" autocomplete="off" spellcheck="true"></textarea>
+        <div class="file-row">
+          <label class="file-label" for="cvFile">Or open a local .txt file</label>
+          <input id="cvFile" type="file" accept=".txt,text/plain">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-heading">
+          <label for="jobText">Job description</label>
+          <span id="jobCount" class="count">0 words</span>
+        </div>
+        <textarea id="jobText" rows="16" placeholder="Paste the job description here…" autocomplete="off" spellcheck="true"></textarea>
+        <div class="file-row">
+          <label class="file-label" for="jobFile">Or open a local .txt file</label>
+          <input id="jobFile" type="file" accept=".txt,text/plain">
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="analyse" class="button primary">Analyse match</button>
+      <p class="hint">Tip: press Ctrl/⌘ + Enter in either box to analyse.</p>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="score-card">
+        <div>
+          <p class="score-label">Keyword match</p>
+          <p class="score"><span id="scoreValue">0</span><span class="percent">%</span></p>
+          <p id="scoreSummary" class="score-summary"></p>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+      </div>
+
+      <div class="grid results-grid">
+        <article class="card">
+          <h2>Matched terms <span id="matchedCount" class="pill"></span></h2>
+          <ul id="matchedList" class="chips"></ul>
+        </article>
+        <article class="card">
+          <h2>Missing terms <span id="missingCount" class="pill warning"></span></h2>
+          <ul id="missingList" class="chips missing"></ul>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Suggestions</h2>
+        <ul id="suggestions" class="suggestions"></ul>
+        <p class="honesty"><strong>Be honest:</strong> only add a missing term if you can evidence it with real experience. This score estimates keyword coverage; it does not predict a hiring decision.</p>
+        <div class="report-actions">
+          <button type="button" id="copyReport" class="button secondary">Copy report</button>
+          <button type="button" id="downloadReport" class="button secondary">Download report (.txt)</button>
+          <span id="reportStatus" class="status" role="status"></span>
+        </div>
+      </article>
+    </section>
+
+    <section class="card how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Important terms and recognised phrases are extracted from the job description.</li>
+        <li>Repeated terms and multi-word skills carry slightly more weight.</li>
+        <li>Your CV is checked locally for those terms and common synonyms.</li>
+        <li>The score is matched keyword weight divided by total keyword weight.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>MIT licensed. Built as a small, inspectable open-source utility for job seekers.</p>
+  </footer>
+
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
